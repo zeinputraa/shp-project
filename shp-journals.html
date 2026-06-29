@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse the full catalogue of SHP journals across four research tracks: INSyP, ReCon, SciCon, and ComPax.">
+  <meta property="og:title" content="SHP Journals — Science for Humanity Press (SHP)">
+  <meta property="og:description" content="Browse the full catalogue of SHP journals across four research tracks.">
+  <title>SHP Journals — SHP</title>
+  
+  <!-- Google Fonts Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       1. NAVBAR SECTION (Shared Component)
+       ========================================== -->
+  <header class="header">
+    <div class="container">
+      <nav class="navbar" aria-label="Main Navigation">
+        <a href="index.html" class="nav-brand">
+          <img src="assets/images/logo.png" alt="Science for Humanity Press Logo" class="nav-logo">
+        </a>
+        
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="shp-journals.html" class="nav-link active">SHP Journals</a></li>
+          <li><a href="publishing-ethics.html" class="nav-link">Publishing Ethics</a></li>
+        </ul>
+
+        <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================
+         2. PAGE HEADER
+         ========================================== -->
+    <section class="page-header journals-page-header">
+      <div class="container">
+        <h1>SHP Journals</h1>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         3. SHP CATALOGUE SECTION
+         ========================================== -->
+    <section class="shp-catalogue">
+      <div class="container">
+        <!-- Catalogue Header: Title + Filter Icon -->
+        <div class="journals-catalogue-header">
+          <h2>SHP Catalogue</h2>
+          <button class="filter-btn" id="filterBtn" aria-label="Open filter" aria-haspopup="dialog">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+            </svg>
+          </button>
+        </div>
+
+        <!-- ============================
+             TRACK 1: INSyP
+             ============================ -->
+        <div class="track-group">
+          <div class="track-header">
+            <span class="track-label">SHP Journal for Information Systems Practice (INSyP)</span>
+            <a href="#" class="track-arrow-btn" aria-label="View INSyP journals">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <div class="publications-grid">
+            <!-- Card 1 -->
+            <a href="journal-detail.html" class="pub-card" aria-label="Health Care Science (2026) by Zhongjiu Zhang">
+              <div class="pub-cover insyp" role="img" aria-label="SHP Journal for Information Systems Practice cover">
+                <img class="cover-logo" src="assets/images/logo.png" alt="SHP Logo" loading="lazy">
+                <div class="cover-text">
+                  <span class="cover-subtitle">SHP Journal for</span>
+                  <span class="cover-title">Information Systems Practice</span>
+                </div>
+                <span class="cover-issn">ISSN 0000-0000</span>
+              </div>
+              <p class="pub-title">Health Care Science (2026)</p>
+              <div class="pub-author">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Zhongjiu Zhang</span>
+              </div>
+            </a>
+
+            <!-- Card 2 -->
+            <a href="journal-detail.html" class="pub-card" aria-label="Organ Medicine (2026) by Xiaoshun He">
+              <div class="pub-cover insyp" role="img" aria-label="SHP Journal for Information Systems Practice cover">
+                <img class="cover-logo" src="assets/images/logo.png" alt="SHP Logo" loading="lazy">
+                <div class="cover-text">
+                  <span class="cover-subtitle">SHP Journal for</span>
+                  <span class="cover-title">Information Systems Practice</span>
+                </div>
+                <span class="cover-issn">ISSN 0000-0000</span>
+              </div>
+              <p class="pub-title">Organ Medicine (2026)</p>
+              <div class="pub-author">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Xiaoshun He</span>
+              </div>
+            </a>
+
+            <!-- Card 3 -->
+            <a href="journal-detail.html" class="pub-card" aria-label="Cancer Innovation (2026) by Fei Ma">
+              <div class="pub-cover insyp" role="img" aria-label="SHP Journal for Information Systems Practice cover">
+                <img class="cover-logo" src="assets/images/logo.png" alt="SHP Logo" loading="lazy">
+                <div class="cover-text">
+                  <span class="cover-subtitle">SHP Journal for</span>
+                  <span class="cover-title">Information Systems Practice</span>
+                </div>
+                <span class="cover-issn">ISSN 0000-0000</span>
+              </div>
+              <p class="pub-title">Cancer Innovation (2026)</p>
+              <div class="pub-author">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Fei Ma</span>
+              </div>
+            </a>
+
+            <!-- Card 4 -->
+            <a href="journal-detail.html" class="pub-card" aria-label="iLABMED (2026) by Hongzhou Lu">
+              <div class="pub-cover insyp" role="img" aria-label="SHP Journal for Information Systems Practice cover">
+                <img class="cover-logo" src="assets/images/logo.png" alt="SHP Logo" loading="lazy">
+                <div class="cover-text">
+                  <span class="cover-subtitle">SHP Journal for</span>
+                  <span class="cover-title">Information Systems Practice</span>
+                </div>
+                <span class="cover-issn">ISSN 0000-0000</span>
+              </div>
+              <p class="pub-title">iLABMED (2026)</p>
+              <div class="pub-author">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Hongzhou Lu</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- ============================
+             TRACK 2: ReCon
+             ============================ -->
+        <div class="track-group">
+          <div class="track-header">
+            <span class="track-label">SHP Journal For Resilient Connectivity (ReCon)</span>
+            <a href="#" class="track-arrow-btn" aria-label="View ReCon journals">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <div class="publications-grid">
+            <!-- Card 1 -->
+            <a href="journal-detail.html" class="pub-card" aria-label="Health Care Science (2026) by Zhongjiu Zhang">
+              <div class="pub-cover recon" role="img" aria-label="SHP Journal For Resilient Connectivity cover">
+                <img class="cover-logo" src="assets/images/logo.png" alt="SHP Logo" loading="lazy">
+                <div class="cover-text">
+                  <span class="cover-subtitle">SHP Journal for</span>
+                  <span class="cover-title">Resilient Connectivity</span>
+                </div>
+                <span class="cover-issn">ISSN 0000-0000</span>
+              </div>
+              <p class="pub-title">Health Care Science (2026)</p>
+              <div class="pub-author">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Zhongjiu Zhang</span>
+              </div>
+            </a>
+
+            <!-- Card 2 -->
+            <a href="journal-detail.html" class="pub-card" aria-label="Organ Medicine (2026) by Xiaoshun He">
+              <div class="pub-cover recon" role="img" aria-label="SHP Journal For Resilient Connectivity cover">
+                <img class="cover-logo" src="assets/images/logo.png" alt="SHP Logo" loading="lazy">
+                <div class="cover-text">
+                  <span class="cover-subtitle">SHP Journal for</span>
+                  <span class="cover-title">Resilient Connectivity</span>
+                </div>
+                <span class="cover-issn">ISSN 0000-0000</span>
+              </div>
+              <p class="pub-title">Organ Medicine (2026)</p>
+              <div class="pub-author">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Xiaoshun He</span>
+              </div>
+            </a>
+
+            <!-- Card 3 -->
+            <a href="journal-detail.html" class="pub-card" aria-label="Cancer Innovation (2026) by Fei Ma">
+              <div class="pub-cover recon" role="img" aria-label="SHP Journal For Resilient Connectivity cover">
+                <img class="cover-logo" src="assets/images/logo.png" alt="SHP Logo" loading="lazy">
+                <div class="cover-text">
+                  <span class="cover-subtitle">SHP Journal for</span>
+                  <span class="cover-title">Resilient Connectivity</span>
+                </div>
+                <span class="cover-issn">ISSN 0000-0000</span>
+              </div>
+              <p class="pub-title">Cancer Innovation (2026)</p>
+              <div class="pub-author">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Fei Ma</span>
+              </div>
+            </a>
+
+            <!-- Card 4 -->
+            <a href="journal-detail.html" class="pub-card" aria-label="iLABMED (2026) by Hongzhou Lu">
+              <div class="pub-cover recon" role="img" aria-label="SHP Journal For Resilient Connectivity cover">
+                <img class="cover-logo" src="assets/images/logo.png" alt="SHP Logo" loading="lazy">
+                <div class="cover-text">
+                  <span class="cover-subtitle">SHP Journal for</span>
+                  <span class="cover-title">Resilient Connectivity</span>
+                </div>
+                <span class="cover-issn">ISSN 0000-0000</span>
+              </div>
+              <p class="pub-title">iLABMED (2026)</p>
+              <div class="pub-author">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Hongzhou Lu</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- ============================
+             TRACK 3: SciCon
+             ============================ -->
+        <div class="track-group">
+          <div class="track-header">
+            <span class="track-label">SHP Journal For Science Confluence (SciCon)</span>
+            <a href="#" class="track-arrow-btn" aria-label="View SciCon journals">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <div class="publications-grid">
+            <!-- Card 1 -->
+            <a href="journal-detail.html" class="pub-card" aria-label="Health Care Science (2026) by Zhongjiu Zhang">
+              <div class="pub-cover scicon" role="img" aria-label="SHP Journal For Science Confluence cover">
+                <img class="cover-logo" src="assets/images/logo.png" alt="SHP Logo" loading="lazy">
+                <div class="cover-text">
+                  <span class="cover-subtitle">SHP Journal for</span>
+                  <span class="cover-title">Science Confluence</span>
+                </div>
+                <span class="cover-issn">ISSN 0000-0000</span>
+              </div>
+              <p class="pub-title">Health Care Science (2026)</p>
+              <div class="pub-author">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Zhongjiu Zhang</span>
+              </div>
+            </a>
+
+            <!-- Card 2 -->
+            <a href="journal-detail.html" class="pub-card" aria-label="Organ Medicine (2026) by Xiaoshun He">
+              <div class="pub-cover scicon" role="img" aria-label="SHP Journal For Science Confluence cover">
+                <img class="cover-logo" src="assets/images/logo.png" alt="SHP Logo" loading="lazy">
+                <div class="cover-text">
+                  <span class="cover-subtitle">SHP Journal for</span>
+                  <span class="cover-title">Science Confluence</span>
+                </div>
+                <span class="cover-issn">ISSN 0000-0000</span>
+              </div>
+              <p class="pub-title">Organ Medicine (2026)</p>
+              <div class="pub-author">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Xiaoshun He</span>
+              </div>
+            </a>
+
+            <!-- Card 3 -->
+            <a href="journal-detail.html" class="pub-card" aria-label="Cancer Innovation (2026) by Fei Ma">
+              <div class="pub-cover scicon" role="img" aria-label="SHP Journal For Science Confluence cover">
+                <img class="cover-logo" src="assets/images/logo.png" alt="SHP Logo" loading="lazy">
+                <div class="cover-text">
+                  <span class="cover-subtitle">SHP Journal for</span>
+                  <span class="cover-title">Science Confluence</span>
+                </div>
+                <span class="cover-issn">ISSN 0000-0000</span>
+              </div>
+              <p class="pub-title">Cancer Innovation (2026)</p>
+              <div class="pub-author">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Fei Ma</span>
+              </div>
+            </a>
+
+            <!-- Card 4 -->
+            <a href="journal-detail.html" class="pub-card" aria-label="iLABMED (2026) by Hongzhou Lu">
+              <div class="pub-cover scicon" role="img" aria-label="SHP Journal For Science Confluence cover">
+                <img class="cover-logo" src="assets/images/logo.png" alt="SHP Logo" loading="lazy">
+                <div class="cover-text">
+                  <span class="cover-subtitle">SHP Journal for</span>
+                  <span class="cover-title">Science Confluence</span>
+                </div>
+                <span class="cover-issn">ISSN 0000-0000</span>
+              </div>
+              <p class="pub-title">iLABMED (2026)</p>
+              <div class="pub-author">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Hongzhou Lu</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- ============================
+             TRACK 4: ComPax
+             ============================ -->
+        <div class="track-group">
+          <div class="track-header">
+            <span class="track-label">SHP Journal For Community Praxis (ComPax)</span>
+            <a href="#" class="track-arrow-btn" aria-label="View ComPax journals">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <div class="publications-grid">
+            <!-- Card 1 -->
+            <a href="journal-detail.html" class="pub-card" aria-label="Health Care Science (2026) by Zhongjiu Zhang">
+              <div class="pub-cover compax" role="img" aria-label="SHP Journal For Community Praxis cover">
+                <img class="cover-logo" src="assets/images/logo.png" alt="SHP Logo" loading="lazy">
+                <div class="cover-text">
+                  <span class="cover-subtitle">SHP Journal for</span>
+                  <span class="cover-title">Community Praxis</span>
+                </div>
+                <span class="cover-issn">ISSN 0000-0000</span>
+              </div>
+              <p class="pub-title">Health Care Science (2026)</p>
+              <div class="pub-author">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Zhongjiu Zhang</span>
+              </div>
+            </a>
+
+            <!-- Card 2 -->
+            <a href="journal-detail.html" class="pub-card" aria-label="Organ Medicine (2026) by Xiaoshun He">
+              <div class="pub-cover compax" role="img" aria-label="SHP Journal For Community Praxis cover">
+                <img class="cover-logo" src="assets/images/logo.png" alt="SHP Logo" loading="lazy">
+                <div class="cover-text">
+                  <span class="cover-subtitle">SHP Journal for</span>
+                  <span class="cover-title">Community Praxis</span>
+                </div>
+                <span class="cover-issn">ISSN 0000-0000</span>
+              </div>
+              <p class="pub-title">Organ Medicine (2026)</p>
+              <div class="pub-author">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Xiaoshun He</span>
+              </div>
+            </a>
+
+            <!-- Card 3 -->
+            <a href="journal-detail.html" class="pub-card" aria-label="Cancer Innovation (2026) by Fei Ma">
+              <div class="pub-cover compax" role="img" aria-label="SHP Journal For Community Praxis cover">
+                <img class="cover-logo" src="assets/images/logo.png" alt="SHP Logo" loading="lazy">
+                <div class="cover-text">
+                  <span class="cover-subtitle">SHP Journal for</span>
+                  <span class="cover-title">Community Praxis</span>
+                </div>
+                <span class="cover-issn">ISSN 0000-0000</span>
+              </div>
+              <p class="pub-title">Cancer Innovation (2026)</p>
+              <div class="pub-author">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Fei Ma</span>
+              </div>
+            </a>
+
+            <!-- Card 4 -->
+            <a href="journal-detail.html" class="pub-card" aria-label="iLABMED (2026) by Hongzhou Lu">
+              <div class="pub-cover compax" role="img" aria-label="SHP Journal For Community Praxis cover">
+                <img class="cover-logo" src="assets/images/logo.png" alt="SHP Logo" loading="lazy">
+                <div class="cover-text">
+                  <span class="cover-subtitle">SHP Journal for</span>
+                  <span class="cover-title">Community Praxis</span>
+                </div>
+                <span class="cover-issn">ISSN 0000-0000</span>
+              </div>
+              <p class="pub-title">iLABMED (2026)</p>
+              <div class="pub-author">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Hongzhou Lu</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       4. FOOTER SECTION (Shared Component)
+       ========================================== -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <ul class="footer-nav">
+        <li><a href="index.html" class="footer-link">Home</a></li>
+        <li><a href="#" class="footer-link">Experience</a></li>
+        <li><a href="#" class="footer-link">News</a></li>
+        <li><a href="#" class="footer-link">About us</a></li>
+        <li><a href="#" class="footer-link">Jobs</a></li>
+        <li><a href="#" class="footer-link">Contact</a></li>
+      </ul>
+
+      <div class="footer-socials">
+        <a href="#" class="social-icon" aria-label="Facebook">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+          </svg>
+        </a>
+        <a href="#" class="social-icon" aria-label="Twitter">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+          </svg>
+        </a>
+        <a href="#" class="social-icon" aria-label="YouTube">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+            <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="#fff"></polygon>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       5. FILTER MODAL (Iterasi 4)
+       ========================================== -->
+  <div class="modal-overlay" id="filterModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <!-- Header Modal -->
+      <div class="modal-header">
+        <div class="modal-title">
+          <span class="filter-icon">⊽</span>
+          <h2 id="modalTitle">Filter</h2>
+        </div>
+        <button class="modal-close" id="modalClose" aria-label="Close filter">×</button>
+      </div>
+
+      <!-- Grup 1: Publication Date -->
+      <div class="filter-group">
+        <h3 class="filter-group-heading">Publication Date</h3>
+        <div class="date-inputs">
+          <div class="date-field">
+            <label>From</label>
+            <div class="date-input-wrapper">
+              <span class="cal-icon">📅</span>
+              <input type="text" value="Sep 26, 2024" readonly>
+            </div>
+          </div>
+          <div class="date-field">
+            <label>Until</label>
+            <div class="date-input-wrapper">
+              <span class="cal-icon">📅</span>
+              <input type="text" value="Jan 14, 2025" readonly>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grup 2: Article Type -->
+      <div class="filter-group">
+        <h3 class="filter-group-heading">Article type</h3>
+        <ul class="checklist">
+          <li class="checklist-item" data-type="review">
+            <span class="custom-checkbox"></span>
+            <span class="checklist-label">Review article</span>
+            <span class="checklist-count">3,241</span>
+          </li>
+          <li class="checklist-item" data-type="research">
+            <span class="custom-checkbox"></span>
+            <span class="checklist-label">Research Article</span>
+            <span class="checklist-count">3,241</span>
+          </li>
+          <li class="checklist-item" data-type="case-report">
+            <span class="custom-checkbox"></span>
+            <span class="checklist-label">Case Report</span>
+            <span class="checklist-count">3,241</span>
+          </li>
+          <li class="checklist-item" data-type="meta-analysis">
+            <span class="custom-checkbox"></span>
+            <span class="checklist-label">Meta-analysis</span>
+            <span class="checklist-count">3,241</span>
+          </li>
+          <li class="checklist-item" data-type="editorial">
+            <span class="custom-checkbox"></span>
+            <span class="checklist-label">Letter / editorial</span>
+            <span class="checklist-count">3,241</span>
+          </li>
+          <li class="checklist-item" data-type="clinical-trial">
+            <span class="custom-checkbox"></span>
+            <span class="checklist-label">Clinical trial</span>
+            <span class="checklist-count">3,241</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Grup 3: Subject / Field -->
+      <div class="filter-group">
+        <h3 class="filter-group-heading">Subject / field</h3>
+        <div class="subject-search">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Search fields...">
+        </div>
+        <div class="tag-pills">
+          <button class="tag-pill">Molecular biology</button>
+          <button class="tag-pill">Oncology</button>
+          <button class="tag-pill">Neuroscience</button>
+          <button class="tag-pill">Genomics</button>
+          <button class="tag-pill">Immunology</button>
+          <button class="tag-pill">Biochemistry</button>
+          <button class="tag-pill">Ecology</button>
+          <button class="tag-pill">Public health</button>
+        </div>
+      </div>
+
+      <!-- Action Button -->
+      <button class="btn-show-results" id="showResults">Show Results</button>
+    </div>
+  </div>
+
+  <!-- Main JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+</html>

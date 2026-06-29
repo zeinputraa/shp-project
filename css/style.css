@@ -1,0 +1,1957 @@
+/* ==========================================================================
+   Science for Humanity Press (SHP) — Main Stylesheet
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design System & CSS Custom Properties
+   -------------------------------------------------------------------------- */
+:root {
+  /* Colors */
+  --color-primary: #1A6EBF;
+  --color-primary-hover: #155FA0;
+  --color-teal: #0088E8;
+  --color-navy: #0D3B6E;
+  --color-bg-blue: #D6E8F7;
+  --color-bg-blue-light: #EBF3FA;
+  --color-bg-gray: #F4F6F8;
+  --color-white: #FFFFFF;
+  
+  /* Text Colors */
+  --color-text-dark: #1A1A2E;
+  --color-text-muted: #6B7280;
+  --color-text-light: #9CA3AF;
+  
+  /* Feedback */
+  --color-success: #10B981;
+  --color-error: #EF4444;
+
+  /* Fonts */
+  --font-base: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Spacing (Base 8px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 96px;
+
+  /* Layout */
+  --max-width: 1200px;
+  --header-height: 80px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 32px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset & Base Styles
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-base);
+  color: var(--color-text-dark);
+  background-color: var(--color-white);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  padding-top: var(--header-height);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  transition: all 0.15s ease;
+}
+
+input {
+  font-family: inherit;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
+}
+
+section {
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-8);
+}
+
+/* --------------------------------------------------------------------------
+   3. Navbar Component
+   -------------------------------------------------------------------------- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: var(--color-white);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  z-index: 100;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: var(--header-height);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.nav-logo {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  list-style: none;
+}
+
+.nav-link {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text-dark);
+  padding: var(--space-2) 0;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: var(--color-primary);
+}
+
+.nav-link.active {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  background-color: var(--color-primary);
+  border-radius: 2px;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 30px;
+  height: 24px;
+  padding: 0;
+  z-index: 101;
+}
+
+.nav-toggle span {
+  width: 100%;
+  height: 3px;
+  background-color: var(--color-navy);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Mobile Nav Open State */
+.nav-toggle.open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.nav-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle.open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* --------------------------------------------------------------------------
+   4. Hero Section
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  background: linear-gradient(135deg, #E6F0FA 0%, #D6E8F7 50%, #EBF4FC 100%);
+  padding-top: 140px;
+  padding-bottom: 160px;
+  min-height: 640px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Background Mosaic Decorator */
+.hero-bg-visual {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: url('../assets/images/background.png');
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: cover;
+  z-index: 1;
+}
+
+.hero-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 1100px;
+}
+
+.hero-title {
+  font-size: 52px;
+  font-weight: 800;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+  margin-bottom: var(--space-3);
+}
+
+.hero-subtitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: #000000;
+  max-width: 100%;
+  white-space: normal;
+  margin-bottom: var(--space-6);
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: var(--color-white);
+  border-radius: var(--radius-pill);
+  padding: var(--space-3) var(--space-4);
+  box-shadow: 0 8px 30px rgba(13, 59, 110, 0.12);
+  max-width: 600px;
+  width: 100%;
+  gap: var(--space-3);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  transition: box-shadow 0.2s ease;
+}
+
+.search-bar:focus-within {
+  box-shadow: 0 10px 35px rgba(26, 110, 191, 0.2);
+}
+
+.search-icon {
+  color: var(--color-text-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-input {
+  border: none;
+  outline: none;
+  font-size: 15px;
+  width: 100%;
+  color: var(--color-text-dark);
+  background: transparent;
+}
+
+.search-input::placeholder {
+  color: var(--color-text-light);
+}
+
+/* --------------------------------------------------------------------------
+   5. About the Journal Section
+   -------------------------------------------------------------------------- */
+.about {
+  background-color: var(--color-white);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.about-image-wrapper {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+.about-image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.section-title-teal {
+  font-size: 30px;
+  font-weight: 600;
+  font-style: italic;
+  color: #0088E8;
+  line-height: 1.25;
+}
+
+.about-text {
+  font-size: 16px;
+  color: var(--color-text-dark);
+  max-width: 65ch;
+}
+
+/* --------------------------------------------------------------------------
+   6. Aims and Scope Section
+   -------------------------------------------------------------------------- */
+.aims {
+  background-color: var(--color-white);
+  padding-top: var(--space-4);
+}
+
+.aims-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.aims-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.aims-image-wrapper {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+.aims-image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+/* --------------------------------------------------------------------------
+   7. Research Tracks Section
+   -------------------------------------------------------------------------- */
+.tracks {
+  background-color: var(--color-white);
+  padding-top: var(--space-6);
+}
+
+.tracks-header-label {
+  font-size: 22px;
+  font-weight: 600;
+  font-style: italic;
+  color: #000000;
+  line-height: 1.25;
+  margin-bottom: var(--space-4);
+}
+
+.tracks-container {
+  border: 1px solid #E5E7EB;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+  background: var(--color-white);
+}
+
+.tracks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.journal-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 32px;
+  background: transparent;
+  border: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.journal-card:hover {
+  background-color: #F8FAFC;
+  z-index: 1;
+}
+
+.journal-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-text-dark);
+  line-height: 1.35;
+}
+
+.journal-arrow {
+  color: var(--color-primary);
+  font-size: 20px;
+  font-weight: 400;
+  margin-left: var(--space-3);
+  transition: transform 0.2s ease;
+}
+
+.journal-card:hover .journal-arrow {
+  transform: translateX(4px);
+}
+
+/* Divider line between sections */
+.section-divider {
+  border: none;
+  height: 1px;
+  background-color: #E5E7EB;
+  margin-top: var(--space-7);
+  margin-bottom: var(--space-2);
+}
+
+/* --------------------------------------------------------------------------
+   8. Catalogue Section (Carousel)
+   -------------------------------------------------------------------------- */
+.catalogue {
+  background-color: var(--color-white);
+  padding-top: var(--space-6);
+}
+
+.catalogue-header {
+  margin-bottom: var(--space-5);
+}
+
+.catalogue-title {
+  font-size: 22px;
+  font-weight: 600;
+  font-style: italic;
+  color: #000000;
+  line-height: 1.25;
+}
+
+.carousel-wrapper {
+  overflow: hidden;
+  position: relative;
+  margin-bottom: var(--space-5);
+}
+
+.carousel-track {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px 36px;
+  transform: none !important;
+}
+
+.catalogue-card {
+  background: var(--color-white);
+  border: none;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 0;
+  transition: transform 0.2s ease;
+}
+
+.card-thumb-wrapper {
+  flex: 0 0 160px;
+  width: 160px;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.card-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.card-heading {
+  font-size: 20px;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 8px;
+  line-height: 1.25;
+  border-bottom: 3px solid #000000;
+  padding-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.card-author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #000000;
+  margin-top: 6px;
+  margin-bottom: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-author span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.author-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.card-desc {
+  font-size: 14px;
+  color: #1A1A2E;
+  line-height: 1.55;
+  margin-bottom: 14px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  height: 4.65em;
+}
+
+.card-link {
+  margin-top: auto;
+  color: #0088E8;
+  font-weight: 600;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: underline;
+}
+
+.card-link:hover {
+  color: var(--color-primary-hover);
+}
+
+.catalogue-footer-nav {
+  display: none;
+}
+
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #D1D5DB;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dot.active {
+  background-color: var(--color-primary);
+  width: 10px;
+  height: 10px;
+}
+
+.carousel-nav-btn {
+  position: absolute;
+  top: -180px;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-white);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  border: 1px solid #E5E7EB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-navy);
+  font-size: 20px;
+  z-index: 10;
+}
+
+.carousel-nav-btn:hover:not(:disabled) {
+  background: var(--color-primary);
+  color: var(--color-white);
+  border-color: var(--color-primary);
+}
+
+.carousel-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.carousel-nav-btn.prev {
+  left: -20px;
+}
+
+.carousel-nav-btn.next {
+  right: -20px;
+}
+
+.view-all-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-3);
+}
+
+.view-all-link {
+  color: var(--color-primary);
+  font-weight: 500;
+  font-size: 15px;
+  font-style: italic;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.view-all-link:hover {
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   9. Newsletter Section
+   -------------------------------------------------------------------------- */
+.newsletter {
+  background-color: var(--color-bg-blue-light);
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-6);
+}
+
+.newsletter-form-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.newsletter-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-navy);
+}
+
+.newsletter-form {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-grow: 1;
+  max-width: 480px;
+  position: relative;
+}
+
+.newsletter-input {
+  border: 1px solid #D1D5DB;
+  border-radius: var(--radius-pill);
+  padding: 12px 20px;
+  font-size: 15px;
+  outline: none;
+  width: 100%;
+  background: var(--color-white);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.newsletter-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(26, 110, 191, 0.15);
+}
+
+.newsletter-input.error {
+  border-color: var(--color-error);
+}
+
+.newsletter-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(26, 110, 191, 0.3);
+}
+
+.newsletter-btn:hover {
+  background: var(--color-primary-hover);
+  transform: scale(1.06);
+}
+
+.newsletter-feedback {
+  position: absolute;
+  bottom: -24px;
+  left: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  display: none;
+}
+
+.newsletter-feedback.error {
+  display: block;
+  color: var(--color-error);
+}
+
+.newsletter-feedback.success {
+  display: block;
+  color: var(--color-success);
+}
+
+/* --------------------------------------------------------------------------
+   10. Footer Section
+   -------------------------------------------------------------------------- */
+.footer {
+  background-color: var(--color-white);
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-6);
+  border-top: 1px solid #E5E7EB;
+}
+
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-5);
+  list-style: none;
+}
+
+.footer-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-dark);
+}
+
+.footer-link:hover {
+  color: var(--color-primary);
+}
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.social-icon {
+  color: var(--color-text-dark);
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.social-icon:hover {
+  color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   11. Responsiveness & Media Queries
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .hero-title {
+    font-size: 42px;
+  }
+  
+  .catalogue-card {
+    flex: 0 0 calc((100% - var(--space-4)) / 2);
+  }
+}
+
+@media (max-width: 768px) {
+  section {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-6);
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    width: 100%;
+    background-color: var(--color-white);
+    flex-direction: column;
+    padding: var(--space-5);
+    gap: var(--space-4);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    transform: translateY(-150%);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .nav-menu.open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .hero-title {
+    font-size: 32px;
+  }
+
+  .hero-subtitle {
+    font-size: 14px;
+    white-space: normal;
+  }
+
+  .about-grid,
+  .aims-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .aims-grid .aims-content {
+    order: 2;
+  }
+
+  .aims-grid .aims-image-wrapper {
+    order: 1;
+  }
+
+  .tracks-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .carousel-track {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .catalogue-card {
+    flex-direction: row;
+  }
+
+  .carousel-nav-btn {
+    display: none;
+  }
+
+  .newsletter-form-wrapper {
+    flex-direction: column;
+    gap: var(--space-3);
+    text-align: center;
+  }
+
+  .newsletter-form {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   12. Publishing Ethics Page Specific Styles
+   ========================================================================== */
+
+/* Page Header */
+.page-header {
+  text-align: center;
+  padding: 80px 24px 64px;
+  background: var(--color-white);
+}
+
+.page-header h1 {
+  font-size: 48px;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.page-header p {
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--color-text-dark);
+  max-width: 680px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* 2-Column Grid Layout */
+.ethics-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 40px;
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-4) 80px;
+}
+
+/* Left Column Article Card */
+.article-card {
+  background: var(--color-white);
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.article-card h2 {
+  font-size: 36px;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 24px;
+  line-height: 1.2;
+}
+
+.article-card p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--color-text-dark);
+  margin-bottom: 20px;
+}
+
+/* Custom Bullet List */
+.ethics-org-list {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 8px;
+}
+
+.ethics-org-list li {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--color-text-dark);
+  margin-bottom: 12px;
+  position: relative;
+  padding-left: 20px;
+}
+
+.ethics-org-list li::before {
+  content: "•";
+  color: #0088E8;
+  font-size: 18px;
+  position: absolute;
+  left: 4px;
+  top: -1px;
+}
+
+/* Sidebar "On This Page" */
+.sidebar-toc {
+  background: #EBF5FF;
+  border-radius: 16px;
+  padding: 24px;
+  position: sticky;
+  top: 110px; /* Space from sticky header height */
+  z-index: 10;
+}
+
+.sidebar-toc .toc-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 16px;
+}
+
+.toc-header-icon {
+  flex-shrink: 0;
+}
+
+.toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.toc-list li a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  font-size: 15px;
+  color: var(--color-text-dark);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.15s ease;
+}
+
+.toc-list li:last-child a {
+  border-bottom: none;
+}
+
+.toc-list li a:hover {
+  color: var(--color-primary);
+  padding-left: 4px;
+}
+
+.toc-list li a .arrow {
+  color: var(--color-primary);
+  font-size: 16px;
+  font-weight: 400;
+  transition: transform 0.15s ease;
+}
+
+.toc-list li a:hover .arrow {
+  transform: translateX(2px);
+}
+
+.toc-list li a.active {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* Referenced Organizations Section */
+.ref-orgs-section {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 40px;
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px var(--space-4) 96px;
+  border-top: 1px solid #E5E7EB;
+}
+
+.ref-orgs-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 24px;
+}
+
+.ref-orgs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.org-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 16px 20px;
+  background: var(--color-white);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.org-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transform: translateY(-1px);
+}
+
+.org-badge {
+  font-size: 13px;
+  font-weight: 700;
+  color: #000000;
+  border: 1.5px solid #D1D5DB;
+  border-radius: 6px;
+  padding: 4px 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background-color: var(--color-bg-gray);
+}
+
+.org-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #000000;
+  line-height: 1.4;
+}
+
+/* Key References Card */
+.key-refs-card {
+  background: var(--color-white);
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.key-refs-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 20px;
+}
+
+.ref-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #E5E7EB;
+  font-size: 13px;
+  color: var(--color-text-dark);
+  line-height: 1.5;
+}
+
+.ref-item:last-child {
+  border-bottom: none;
+}
+
+.ref-num {
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-size: 11px;
+  font-weight: 700;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ref-text {
+  font-size: 13px;
+  color: var(--color-text-dark);
+}
+
+/* Media Queries for Publishing Ethics Page */
+@media (max-width: 1023px) {
+  .ethics-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    padding-bottom: var(--space-6);
+  }
+
+  .sidebar-toc {
+    position: static;
+    margin-top: var(--space-4);
+  }
+
+  .ref-orgs-section {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    padding-bottom: var(--space-7);
+  }
+}
+
+@media (max-width: 768px) {
+  .page-header {
+    padding: 60px var(--space-3) 48px;
+  }
+
+  .page-header h1 {
+    font-size: 32px;
+  }
+
+  .page-header p {
+    font-size: 16px;
+  }
+
+  .article-card {
+    padding: 24px;
+  }
+
+  .article-card h2 {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .ref-orgs-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+/* ==========================================================================
+   13. SHP Journals Page Specific Styles (v1.4)
+   ========================================================================== */
+
+.journals-page-header {
+  text-align: center;
+  padding: 80px 24px 64px;
+  background: var(--color-white);
+}
+
+.journals-page-header h1 {
+  font-size: 48px;
+  font-weight: 700;
+  color: #000000;
+  margin: 0;
+}
+
+.shp-catalogue {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-4) 80px;
+}
+
+.journals-catalogue-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.journals-catalogue-header h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #000000;
+  margin: 0;
+}
+
+.filter-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-light);
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.track-group {
+  margin-bottom: 48px;
+}
+
+.track-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid #E5E7EB;
+  margin-bottom: 20px;
+}
+
+.track-group:first-of-type .track-header {
+  border-top: none;
+  padding-top: 0;
+}
+
+.track-label {
+  font-size: 17px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+.track-arrow-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #D1D5DB;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  font-size: 16px;
+  cursor: pointer;
+  background: var(--color-white);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.track-arrow-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.publications-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.pub-card {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.pub-cover {
+  aspect-ratio: 3 / 4;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 12px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  background-color: #1E7FD9;
+}
+
+.pub-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('../assets/images/catalogue.png');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.25;
+  z-index: 1;
+}
+
+.pub-cover .cover-logo {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 36px;
+  height: auto;
+  z-index: 2;
+  background: white;
+  border-radius: 4px;
+  padding: 3px;
+}
+
+.pub-cover .cover-text {
+  position: absolute;
+  bottom: 32px;
+  left: 12px;
+  right: 12px;
+  z-index: 2;
+  color: #ffffff;
+  text-align: left;
+}
+
+.pub-cover .cover-subtitle {
+  font-size: 10px;
+  font-weight: 400;
+  opacity: 0.85;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.pub-cover .cover-title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  display: block;
+}
+
+.pub-cover .cover-issn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.7);
+  z-index: 2;
+}
+
+.pub-cover.insyp {
+  background-color: #1E7FD9;
+}
+
+.pub-cover.recon {
+  background-color: #1A9FE0;
+}
+
+.pub-cover.scicon {
+  background-color: #1565C0;
+}
+
+.pub-cover.compax {
+  background-color: #1976D2;
+}
+
+.pub-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+
+.pub-author {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.pub-author svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+}
+
+.pub-card:hover .pub-cover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+@media (max-width: 1023px) {
+  .publications-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .publications-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .journals-page-header {
+    padding: 60px 16px 48px;
+  }
+
+  .journals-page-header h1 {
+    font-size: 32px;
+  }
+}
+
+/* ==========================================================================
+   14. Filter Modal (Iterasi 4)
+   ========================================================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  z-index: 200;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 80px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.modal-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-card {
+  background: #ffffff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 28px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  transform: translateY(-12px);
+  transition: transform 0.2s ease;
+}
+
+.modal-overlay.is-open .modal-card {
+  transform: translateY(0);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.modal-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #000000;
+  margin: 0;
+}
+
+.modal-title .filter-icon {
+  color: var(--color-primary);
+  font-size: 18px;
+}
+
+.modal-close {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: #F3F4F6;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  color: #6B7280;
+  transition: background 0.15s ease, color 0.15s ease;
+  padding: 0;
+}
+
+.modal-close:hover {
+  background: #E5E7EB;
+  color: #000000;
+}
+
+.filter-group {
+  margin-bottom: 24px;
+}
+
+.filter-group-heading {
+  font-size: 20px;
+  font-weight: 700;
+  color: #000000;
+  margin: 0 0 16px 0;
+}
+
+/* Publication Date */
+.date-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.date-field label {
+  display: block;
+  font-size: 12px;
+  color: #6B7280;
+  margin-bottom: 6px;
+}
+
+.date-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #EBF5FF;
+  border: 1px solid #BFDBFE;
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.date-input-wrapper .cal-icon {
+  color: var(--color-primary);
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.date-input-wrapper input {
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  color: #1A1A2E;
+  width: 100%;
+  outline: none;
+  cursor: default;
+}
+
+/* Checklist Article Type */
+.checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #E5E7EB;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checklist-item:last-child {
+  border-bottom: none;
+}
+
+.custom-checkbox {
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid #93C5FD;
+  border-radius: 5px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  background: #ffffff;
+}
+
+.checklist-item.checked .custom-checkbox {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.checklist-item.checked .custom-checkbox::after {
+  content: '✓';
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.checklist-label {
+  flex: 1;
+  font-size: 15px;
+  color: #1A1A2E;
+}
+
+.checklist-count {
+  font-size: 15px;
+  color: #6B7280;
+  margin-left: auto;
+}
+
+/* Subject / Field */
+.subject-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #D1D5DB;
+  border-radius: 24px;
+  padding: 10px 16px;
+  margin-bottom: 16px;
+}
+
+.subject-search .search-icon {
+  color: #9CA3AF;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.subject-search input {
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #1A1A2E;
+  width: 100%;
+  background: transparent;
+}
+
+.subject-search input::placeholder {
+  color: #9CA3AF;
+}
+
+.tag-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.tag-pill {
+  border: 1.5px solid #000000;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 400;
+  color: #000000;
+  background: #ffffff;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  user-select: none;
+}
+
+.tag-pill.active {
+  background: #000000;
+  color: #ffffff;
+}
+
+.tag-pill:hover:not(.active) {
+  background: #F3F4F6;
+}
+
+/* Show Results Button */
+.btn-show-results {
+  background: var(--color-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn-show-results:hover {
+  background: #155fa0;
+}
+
+/* Mobile specific styling */
+@media (max-width: 767px) {
+  .modal-card {
+    max-width: calc(100% - 32px);
+    padding: 20px;
+  }
+  .modal-overlay {
+    padding-top: 60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay,
+  .modal-card,
+  .tag-pill,
+  .custom-checkbox,
+  .modal-close,
+  .btn-show-results {
+    transition: none !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   15. Journal Detail Page (Iterasi 5)
+   ========================================================================== */
+
+/* ---- Layout Utama ---- */
+.journal-detail {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 24px 96px;
+  display: flex;
+  flex-direction: row;
+  gap: 48px;
+  align-items: flex-start;
+}
+
+/* ---- Kolom Kiri: Cover Wrapper ---- */
+.journal-cover-wrapper {
+  flex: 0 0 290px;
+}
+
+/* ---- Cover Jurnal Besar ---- */
+.journal-cover-large {
+  width: 290px;
+  aspect-ratio: 4 / 5;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  background-color: #1E7FD9; /* INSyP default */
+}
+
+/* Wave pattern overlay */
+.journal-cover-large::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('../assets/images/catalogue.png');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.25;
+  z-index: 0;
+}
+
+/* Logo SHP di dalam cover */
+.journal-cover-large .cover-logo {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 52px;
+  height: auto;
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 4px;
+  z-index: 1;
+}
+
+/* Teks bawah cover */
+.journal-cover-large .cover-text {
+  position: absolute;
+  bottom: 40px;
+  left: 16px;
+  right: 16px;
+  z-index: 1;
+  color: #ffffff;
+}
+
+.journal-cover-large .cover-text .cover-subtitle {
+  font-size: 11px;
+  font-weight: 400;
+  opacity: 0.85;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.journal-cover-large .cover-text .cover-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  display: block;
+}
+
+/* ISSN pojok kanan bawah */
+.journal-cover-large .cover-issn {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.7);
+  z-index: 1;
+}
+
+/* ---- Kolom Kanan: Info Jurnal ---- */
+.journal-info {
+  flex: 1;
+  min-width: 0; /* cegah overflow pada flex child */
+}
+
+/* Judul */
+.journal-info .journal-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #000000;
+  margin: 0 0 16px 0;
+  line-height: 1.3;
+}
+
+/* Penulis */
+.journal-info .journal-author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  color: #1A1A2E;
+  margin-bottom: 20px;
+}
+
+.journal-info .journal-author svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: #1A1A2E;
+}
+
+/* Label metadata */
+.journal-meta-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* Journal Link row */
+.journal-link-row {
+  margin-bottom: 16px;
+}
+
+/* Description */
+.journal-description {
+  margin-top: 4px;
+}
+
+.journal-description .desc-box {
+  border-left: 3px solid #E5E7EB;
+  padding-left: 12px;
+  margin-bottom: 16px;
+}
+
+.journal-description .desc-box p {
+  font-size: 15px;
+  color: #1A1A2E;
+  line-height: 1.75;
+  margin: 0;
+}
+
+.journal-description .desc-box + .desc-box {
+  margin-top: 0;
+}
+
+/* ---- Responsive: Mobile (< 768px) ---- */
+@media (max-width: 767px) {
+  .journal-detail {
+    flex-direction: column;
+    padding: 40px 16px 64px;
+    gap: 32px;
+  }
+
+  .journal-cover-wrapper {
+    flex: none;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .journal-cover-large {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .journal-info .journal-title {
+    font-size: 22px;
+    word-break: break-word;
+  }
+}
+
